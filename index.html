@@ -1,0 +1,335 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Chatbot</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: rgb(54, 1, 54);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    gap: 60px;
+    padding: 0 60px;
+  }
+
+  /* Left Side Logo Name Section */
+  .logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+  }
+
+  .logo-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    background: linear-gradient(90deg, #ff9ecf, #ff7ce5, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    animation: fadeDown 1.2s ease-in-out;
+    letter-spacing: 1px;
+  }
+
+  /* Chatbot Container */
+  .chat-container {
+    width: 95%;
+    max-width: 420px;
+    background: rgb(32, 32, 32);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+    animation: fadeIn 1s ease-in;
+  }
+
+  .chat-header {
+    background: palevioletred;
+    color: #fff;
+    padding: 10px;
+    font-size: 1.1em;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+  }
+
+  .message {
+    margin: 8px 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 80%;
+    animation: fadeInUp 0.4s ease;
+  }
+
+  .bot {
+    background: #F9A8D4;
+    align-self: flex-start;
+  }
+
+  .user {
+    background: purple;
+    color: white;
+    align-self: flex-end;
+  }
+
+  .input-area {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #eee;
+    background: #fff;
+  }
+
+  .input-area input {
+    flex: 1;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 15px;
+    background: #f5f5f5;
+    outline: none;
+    font-size: 1em;
+  }
+
+  .input-area button {
+    background: #D946EF;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .input-area button:hover {
+    background: #5848e5;
+  }
+
+  .typing {
+    font-style: italic;
+    color: white;
+    margin: 5px 0;
+    animation: blink 1s infinite;
+  }
+
+  /* Developer Image */
+  .developer-img {
+    width: 380px;
+    max-width: 40%;
+    animation: float 4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Animations */
+  @keyframes blink {
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    body {
+      flex-direction: column;
+      padding: 40px 20px;
+      gap: 30px;
+      height: auto;
+    }
+
+    .logo-section {
+      order: 1;
+    }
+
+    .chat-container {
+      order: 2;
+      max-width: 90%;
+      height: auto;
+    }
+
+    .developer-img {
+      order: 3;
+      width: 250px;
+      margin-top: 10px;
+    }
+
+    .logo-name {
+      font-size: 2.8em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Left Side Logo Section -->
+<div class="logo-section">
+  <div class="logo-name">Amara Beauty 💖</div>
+</div>
+
+<!-- Chatbot -->
+<div class="chat-container">
+  <div class="chat-header">💬 Book Now</div>
+  <div class="chat-box" id="chat-box">
+    <div class="message bot" id="date-message"></div>
+    <div class="message bot">👋 Hi! Welcome to our booking assistant.</div>
+    <div class="message bot">What's your name?</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="user-input" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- Right Side Developer Image -->
+<img src="https://cdn-icons-png.flaticon.com/512/7066/7066266.png" alt="Excited Developer" class="developer-img">
+
+<script>
+  const chatBox = document.getElementById("chat-box");
+  const userInput = document.getElementById("user-input");
+  let step = 0;
+  const answers = {};
+  const ownerNumber = "2349151361701"; // Replace with business owner's WhatsApp number
+
+  // Display today's date as text
+  const dateMsg = document.getElementById("date-message");
+  const today = new Date();
+  const dateText = today.toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+  dateMsg.textContent = `📅 Today is ${dateText}`;
+
+  function sendMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    appendMessage("user", text);
+    userInput.value = "";
+    setTimeout(() => nextStep(text), 800);
+  }
+
+  function appendMessage(sender, text) {
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    msg.textContent = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function botReply(text) {
+    const typing = document.createElement("div");
+    typing.classList.add("typing");
+    typing.textContent = "Bot is typing...";
+    chatBox.appendChild(typing);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      appendMessage("bot", text);
+    }, 1000);
+  }
+
+  function nextStep(input) {
+    switch (step) {
+      case 0:
+        answers.name = input;
+        botReply(`Nice to meet you, ${input}! What service would you like to book?`);
+        step++;
+        break;
+      case 1:
+        answers.service = input;
+        botReply("Great! What date and time do you want for your appointment?");
+        step++;
+        break;
+      case 2:
+        answers.date = input;
+        botReply("Perfect. Please tell me any extra details or notes (optional).");
+        step++;
+        break;
+      case 3:
+        answers.details = input;
+        botReply("Thanks! Preparing to send your booking to our WhatsApp... ✅");
+        step++;
+        sendToWhatsApp();
+        break;
+      default:
+        botReply("Thank you! We’ll get back to you soon.");
+    }
+  }
+
+  function sendToWhatsApp() {
+    const msg = `📅 *New Booking Request*%0A👤 Name: ${answers.name}%0A💈 Service: ${answers.service}%0A🕓 Date & Time: ${answers.date}%0A📝 Details: ${answers.details}`;
+    const link = `https://wa.me/${ownerNumber}?text=${msg}`;
+    setTimeout(() => {
+      window.location.href = link;
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
